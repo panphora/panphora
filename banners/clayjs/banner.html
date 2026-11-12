@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClayJS banner: a note edited in place and saved into notes.html</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F1EFEA; --sheet: #FBFAF7; --ink: #2B2723; --ink-soft: #6E675E; --line: #DDD8CE;
+    --glaze: #3E6B52; --glaze-deep: #2F5440; --glaze-tint: #E4EBE2;
+    --char: #2E2B27; --char-ink: #EDE7DB; --char-tag: #DFBF7F; --char-attr: #A5C6AD; --char-punc: #A8A093;
+    --fold: #EAE6DD;
+    --dash: rgb(62 107 82 / 0.6);
+    --wash: rgb(62 107 82 / 0.2);
+    --code-wash: rgb(165 198 173 / 0.26);
+    --serif: "Newsreader", Charter, "Bitstream Charter", Georgia, serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 300px; overflow: hidden; }
+  body {
+    position: relative; color: var(--ink); font-family: var(--serif); -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(640px 150px at 50% 0, rgb(251 250 247 / 0.7), transparent 75%),
+      radial-gradient(circle at 12px 12px, rgb(43 39 35 / 0.075) 1.1px, transparent 1.7px) 0 0 / 24px 24px,
+      var(--paper);
+  }
+
+  .sheet {
+    position: absolute; left: 40px; top: 62px; width: 1120px; height: 262px;
+    background: var(--sheet); border: 1px solid var(--line); border-bottom: 0; border-radius: 12px 0 0 0;
+    box-shadow: 0 22px 46px -22px rgb(43 39 35 / 0.36);
+  }
+  .filename {
+    position: absolute; left: 28px; top: -19px; height: 36px; padding: 0 13px;
+    display: flex; align-items: center; white-space: nowrap;
+    font: 500 19px/1 var(--mono); letter-spacing: -0.01em; color: var(--ink);
+    background: var(--paper); border: 1px solid var(--line); border-radius: 7px;
+  }
+  .dogear { position: absolute; top: -1px; right: -1px; width: 40px; height: 40px; overflow: visible; }
+  .dogear-cut { fill: var(--paper); }
+  .dogear-shade { fill: rgb(43 39 35 / 0.07); }
+  .dogear-flap { fill: var(--fold); stroke: var(--line); stroke-width: 1.2; stroke-linejoin: round; }
+
+  .note { position: absolute; left: 47px; top: 33px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+  .note-title {
+    font: 600 44px/52px var(--serif); letter-spacing: -0.012em; white-space: nowrap; color: var(--ink);
+    padding: 0 4px 8px;
+    background: linear-gradient(90deg, var(--dash) 0 9px, transparent 9px) 0 100% / 15px 2px repeat-x;
+  }
+  .note-body {
+    font: 400 28px/40px var(--serif); color: var(--ink); white-space: nowrap;
+    padding: 0 4px 8px; border-bottom: 2px solid var(--glaze);
+  }
+  .note-line { display: block; }
+  .typed { background: var(--wash); color: inherit; border-radius: 5px; padding: 2px 4px; margin: 0 -4px; }
+  .caret { display: inline-block; width: 3px; height: 32px; margin-left: 6px; vertical-align: -7px; background: var(--glaze-deep); border-radius: 2px; }
+
+  .saved {
+    position: absolute; left: 502px; top: 101px; height: 38px; padding: 0 16px 0 12px;
+    display: flex; align-items: center; gap: 8px; white-space: nowrap;
+    font: 600 19px/1 var(--mono); color: var(--glaze-deep);
+    background: var(--glaze-tint); border: 1px solid rgb(62 107 82 / 0.28); border-radius: 19px;
+  }
+  .saved-check { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--glaze-deep); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+  .save-arrow {
+    position: absolute; left: 475px; top: 147px; width: 168px; height: 28px; overflow: visible;
+    fill: none; stroke: var(--glaze); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  .source {
+    position: absolute; left: 653px; top: 23px; width: 406px; height: 240px; padding: 18px 0 0 26px; overflow: hidden;
+    background: var(--char); border-radius: 10px 10px 0 0;
+    box-shadow: inset 0 1px 0 rgb(237 231 219 / 0.06), 0 12px 26px -16px rgb(43 39 35 / 0.45);
+    font: 400 19px/30px var(--mono); color: var(--char-ink); white-space: pre;
+  }
+  .source code { font: inherit; }
+  .tg { color: var(--char-tag); }
+  .at { color: var(--char-attr); }
+  .pu { color: var(--char-punc); }
+  .source mark { background: var(--code-wash); color: var(--char-ink); border-radius: 4px; padding: 2px 4px; margin: 0 -4px; }
+
+  .mascot { position: absolute; left: 558px; top: 3px; width: 84px; height: 63px; filter: drop-shadow(0 2px 1.5px rgb(43 39 35 / 0.16)); }
+</style>
+</head>
+<body>
+  <main>
+    <article class="sheet" aria-label="notes.html, edited in place and saved into its own HTML">
+      <span class="filename">notes.html</span>
+      <svg class="dogear" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <path class="dogear-cut" d="M0 0H40V40Z"/>
+        <path class="dogear-shade" d="M0 0V34Q0 40 6 40H40Z" transform="translate(-2 3)"/>
+        <path class="dogear-flap" d="M0 0V34Q0 40 6 40H40Z"/>
+      </svg>
+
+      <div class="note">
+        <h1 class="note-title">My notes</h1>
+        <p class="note-body"><span class="note-line">This note is the whole app.</span><span class="note-line">No database, <mark class="typed">no build step.</mark><span class="caret" aria-hidden="true"></span></span></p>
+      </div>
+
+      <p class="saved"><svg class="saved-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Saved</p>
+      <svg class="save-arrow" viewBox="0 0 168 28" aria-hidden="true" focusable="false"><path d="M4 16C50 2 120 14 160 14"/><path d="M149 5.5L161 14L149 22.5"/></svg>
+
+      <pre class="source" aria-hidden="true"><code><span class="pu">&lt;</span><span class="tg">html</span> <span class="at">autosave</span><span class="pu">&gt;</span>
+  <span class="pu">&lt;</span><span class="tg">h1</span> <span class="at">editable</span><span class="pu">&gt;</span>My notes<span class="pu">&lt;/</span><span class="tg">h1</span><span class="pu">&gt;</span>
+  <span class="pu">&lt;</span><span class="tg">p</span> <span class="at">editable</span><span class="pu">&gt;</span>
+    This note is the whole app.
+    No database, <mark>no build step.</mark>
+  <span class="pu">&lt;/</span><span class="tg">p</span><span class="pu">&gt;</span></code></pre>
+    </article>
+    <img class="mascot" src="assets/clayjs-mark.svg" alt="" width="84" height="63">
+  </main>
+</body>
+</html>
