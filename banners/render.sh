@@ -7,7 +7,7 @@ CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 for p in "$@"; do
   p="${p%/}"
   [ -f "$p/banner.html" ] || { echo "no $p/banner.html" >&2; continue; }
-  "$CHROME" --headless=new --disable-gpu --hide-scrollbars --run-all-compositor-stages-before-draw --force-device-scale-factor=2 \
+  "$CHROME" --headless=new --disable-gpu --hide-scrollbars --mute-audio --run-all-compositor-stages-before-draw --force-device-scale-factor=2 \
     --window-size=1200,300 --virtual-time-budget=4000 --user-data-dir="${TMPDIR:-/tmp}/panphora-banner-chrome" \
     --screenshot="$PWD/$p/banner.png" "file://$PWD/$p/banner.html" >/dev/null 2>&1
   echo "$p/banner.png"
