@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One HTML File banner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EFF1F4; --surface: #F6F7F9; --surface-bright: #FAFBFD; --sunk: #E5E9EF;
+    --hairline: #C9CFD8; --line-strong: #AAB3C0; --ink: #0B0C13; --ink-2: #232B36; --ink-soft: #556070;
+    --amber: #D98E2B; --amber-fill: #E6A65B; --amber-glow: #F7E3BF; --amber-deep: #8A550E;
+    --teal: #246355; --teal-soft: #DCECE7; --ox: #9E3628; --ox-soft: #F6E3E0;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    --sans: "IBM Plex Sans", system-ui, sans-serif;
+    --serif: "Newsreader", Georgia, serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 300px; overflow: hidden; }
+  body {
+    position: relative; color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(1px 1px at 12px 12px, rgb(11 12 19 / 0.09) 1px, transparent 1.6px) 0 0 / 24px 24px,
+      var(--paper);
+  }
+
+  .card {
+    position: absolute; left: 36px; top: 58px; width: 364px; height: 184px;
+    background: var(--surface); border: 1px solid var(--hairline); border-radius: 10px; padding: 26px 28px;
+    box-shadow: 0 20px 36px -26px rgb(35 43 54 / 0.45);
+  }
+  .card h2 { font-family: var(--serif); font-weight: 500; font-size: 44px; line-height: 1; letter-spacing: -0.015em; }
+  .actions { margin-top: 30px; display: flex; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 16px;
+    font: 500 20px/1 var(--mono); color: var(--ink); border-radius: 7px;
+    background: var(--surface-bright); border: 1.5px solid var(--line-strong);
+  }
+  .btn svg { width: 19px; height: 19px; flex: none; }
+  .btn-primary { background: var(--amber-fill); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+  .btn-down { border-color: var(--ink); background: var(--paper); }
+  .pointer { position: absolute; left: 318px; top: 194px; width: 30px; height: 30px; }
+
+  .arrow-a { position: absolute; left: 410px; top: 128px; width: 58px; }
+
+  .file { position: absolute; left: 478px; top: 64px; width: 116px; height: 146px; }
+  .file-svg { width: 116px; height: 146px; display: block; overflow: visible; }
+  .file-tag {
+    position: absolute; left: 50%; top: 66px; transform: translateX(-50%);
+    font: 600 26px/1 var(--mono); color: var(--ink);
+  }
+  .one {
+    position: absolute; left: 486px; top: 230px; width: 100px; text-align: center; white-space: nowrap;
+    font: 500 18px/1 var(--mono); color: var(--ink-2);
+    background: var(--surface); border: 1px solid var(--hairline); border-radius: 999px; padding: 8px 0;
+  }
+
+  .arrow-b { position: absolute; left: 604px; top: 128px; width: 58px; }
+
+  .window {
+    position: absolute; left: 672px; top: 30px; width: 494px; height: 290px;
+    background: var(--surface-bright); border: 1px solid var(--line-strong); border-radius: 10px 10px 0 0;
+    box-shadow: 0 26px 44px -26px rgb(35 43 54 / 0.5); overflow: hidden;
+  }
+  .bar {
+    height: 44px; display: flex; align-items: center; gap: 14px; padding: 0 16px;
+    background: var(--sunk); border-bottom: 1px solid var(--hairline);
+  }
+  .dots { display: inline-flex; gap: 7px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--line-strong); display: block; }
+  .offline {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px;
+    border-radius: 14px; background: var(--teal-soft); color: var(--teal); font: 500 17px/1 var(--mono);
+  }
+  .offline svg { width: 16px; height: 16px; }
+  .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 16px 18px; background: var(--paper); height: 100%; }
+  .col h3 { font: 600 19px/1 var(--sans); color: var(--ink-2); margin: 2px 2px 12px; }
+  .tcard {
+    background: var(--surface-bright); border: 1px solid var(--hairline); border-radius: 7px;
+    padding: 11px 12px; margin-bottom: 10px; font-size: 18px; line-height: 1.25; color: var(--ink);
+    box-shadow: 0 1px 2px rgb(35 43 54 / 0.08);
+  }
+  .label { display: block; width: 44px; height: 7px; border-radius: 4px; margin-bottom: 9px; }
+  .l-amber { background: var(--amber); } .l-teal { background: var(--teal); } .l-ox { background: var(--ox); }
+  .check { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; font: 500 15px/1 var(--mono); color: var(--ink-soft); }
+  .check svg { width: 15px; height: 15px; }
+  .done { color: var(--ink-soft); }
+  .drag { transform: rotate(-3deg) translate(-6px, -2px); box-shadow: 0 14px 22px -10px rgb(35 43 54 / 0.45); border-color: var(--line-strong); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h2>Kanban</h2>
+    <div class="actions">
+      <span class="btn btn-primary">Open<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M5 11L11 5M6 5h5v5"/></svg></span>
+      <span class="btn btn-down"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M8 2.5v8M5 7.8L8 10.8l3-3M3 13.5h10"/></svg>Download</span>
+    </div>
+  </div>
+  <svg class="pointer" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#0B0C13" stroke="#FAFBFD" stroke-width="1.6" stroke-linejoin="round"/></svg>
+
+  <svg class="arrow-a" viewBox="0 0 70 40"><path d="M4 22c14-6 30-8 52-3" fill="none" stroke="#8A550E" stroke-width="4" stroke-linecap="round"/><path d="M46 8l14 11-15 9" fill="none" stroke="#8A550E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+  <div class="file">
+    <svg class="file-svg" viewBox="0 0 116 146"><path d="M14 8h62l32 32v92a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="#0B0C13" transform="translate(4 4)"/><path d="M8 2h62l32 32v92a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6z" fill="#F7E3BF" stroke="#0B0C13" stroke-width="2.5"/><path d="M70 2v26a6 6 0 0 0 6 6h26" fill="#E6A65B" stroke="#0B0C13" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 100h56M22 112h40" stroke="#8A550E" stroke-width="3" stroke-linecap="round" opacity="0.55"/></svg>
+    <span class="file-tag">&lt;/&gt;</span>
+  </div>
+  <div class="one">Free</div>
+
+  <svg class="arrow-b" viewBox="0 0 70 40"><path d="M4 22c14-6 30-8 52-3" fill="none" stroke="#8A550E" stroke-width="4" stroke-linecap="round"/><path d="M46 8l14 11-15 9" fill="none" stroke="#8A550E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+  <div class="window">
+    <div class="bar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="offline"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Works offline</span>
+    </div>
+    <div class="board">
+      <div class="col">
+        <h3>To do</h3>
+        <div class="tcard"><span class="label l-amber"></span>Buy seeds</div>
+        <div class="tcard"><span class="label l-teal"></span>Fix the gate</div>
+      </div>
+      <div class="col">
+        <h3>Doing</h3>
+        <div class="tcard drag"><span class="label l-teal"></span>Plant beans<div class="check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 8.2l2 2 4-4.4"/></svg>2/4</div></div>
+      </div>
+      <div class="col">
+        <h3>Done</h3>
+        <div class="tcard done"><span class="label l-ox"></span>Rake leaves</div>
+        <div class="tcard done"><span class="label l-amber"></span>Order soil</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
