@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClayJS sheet: a budget with tabs, a SUM formula and a column chart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F1EFEA; --sheet: #FBFAF7; --ink: #2B2723; --ink-soft: #6E675E; --line: #DDD8CE;
+    --glaze: #3E6B52; --glaze-deep: #2F5440; --glaze-tint: #E4EBE2;
+    --char: #2E2B27; --char-ink: #EDE7DB; --char-tag: #DFBF7F; --char-attr: #A5C6AD; --char-punc: #A8A093;
+    --fold: #EAE6DD;
+    --dash: rgb(62 107 82 / 0.6);
+    --wash: rgb(62 107 82 / 0.2);
+    --code-wash: rgb(165 198 173 / 0.26);
+    --serif: "Newsreader", Charter, "Bitstream Charter", Georgia, serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 300px; overflow: hidden; }
+  body {
+    position: relative; color: var(--ink); font-family: var(--serif); -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(640px 150px at 50% 0, rgb(251 250 247 / 0.7), transparent 75%),
+      radial-gradient(circle at 12px 12px, rgb(43 39 35 / 0.075) 1.1px, transparent 1.7px) 0 0 / 24px 24px,
+      var(--paper);
+  }
+
+  .sheet {
+    position: absolute; left: 40px; top: 60px; width: 1120px; height: 262px;
+    background: var(--sheet); border: 1px solid var(--line); border-bottom: 0; border-radius: 12px 0 0 0;
+    box-shadow: 0 22px 46px -22px rgb(43 39 35 / 0.36);
+  }
+  .dogear { position: absolute; top: -1px; right: -1px; width: 40px; height: 40px; overflow: visible; }
+  .dogear-cut { fill: var(--paper); }
+  .dogear-shade { fill: rgb(43 39 35 / 0.07); }
+  .dogear-flap { fill: var(--fold); stroke: var(--line); stroke-width: 1.2; stroke-linejoin: round; }
+
+  .tabs { position: absolute; left: 28px; top: -19px; display: flex; gap: 8px; }
+  .tab {
+    height: 36px; padding: 0 14px; display: flex; align-items: center; white-space: nowrap;
+    font: 500 19px/1 var(--mono); letter-spacing: -0.01em; color: var(--ink-soft);
+    background: var(--paper); border: 1px solid var(--line); border-radius: 7px;
+  }
+  .tab-add { width: 36px; padding: 0; justify-content: center; font: 500 24px/1 var(--mono); }
+  .tab-on { font-weight: 600; color: var(--glaze-deep); background: var(--glaze-tint); border-color: rgb(62 107 82 / 0.28); }
+
+  .fbar {
+    position: absolute; left: 47px; top: 22px; width: 584px; height: 38px;
+    display: flex; align-items: center; white-space: pre;
+    background: var(--char); border-radius: 8px;
+    box-shadow: inset 0 1px 0 rgb(237 231 219 / 0.06), 0 10px 22px -16px rgb(43 39 35 / 0.45);
+    font: 400 20px/1 var(--mono); color: var(--char-ink);
+  }
+  .fbar-ref { width: 64px; align-self: stretch; display: flex; align-items: center; justify-content: center; font: 500 19px/1 var(--mono); border-right: 1px solid rgb(168 160 147 / 0.35); }
+  .fbar-fx { padding: 0 14px 0 16px; font: italic 400 23px/1 var(--serif); color: var(--char-punc); }
+  .tg { color: var(--char-tag); }
+  .at { color: var(--char-attr); }
+  .pu { color: var(--char-punc); }
+
+  .grid {
+    position: absolute; left: 47px; top: 72px;
+    display: grid; grid-template-columns: 44px 240px 170px 130px; grid-template-rows: 26px; grid-auto-rows: 32px;
+    border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+  }
+  .grid > span {
+    display: flex; align-items: center; white-space: nowrap;
+    border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .hd { justify-content: center; background: var(--fold); font: 500 19px/1 var(--mono); color: var(--ink-soft); }
+  .hd-on { background: var(--glaze-tint); color: var(--glaze-deep); font-weight: 600; }
+  .lbl { padding: 4px 0 0 12px; font: 400 23px/1 var(--serif); color: var(--ink); }
+  .num { justify-content: flex-end; padding-right: 14px; font: 400 20px/1 var(--mono); font-variant-numeric: tabular-nums; color: var(--ink); }
+  .ttl { font-weight: 600; }
+  .grid > .pick { position: relative; font-weight: 600; color: var(--glaze-deep); background: var(--glaze-tint); box-shadow: inset 0 0 0 2px var(--glaze-deep); }
+  .handle { position: absolute; right: -5px; bottom: -5px; width: 9px; height: 9px; background: var(--glaze-deep); border: 2px solid var(--sheet); border-radius: 2px; }
+  .range {
+    position: absolute; left: 284px; top: 26px; width: 171px; height: 97px;
+    border: 2px dashed var(--glaze); border-radius: 2px; background: rgb(62 107 82 / 0.06);
+  }
+
+  .chart {
+    position: absolute; left: 676px; top: 22px; width: 380px; height: 205px;
+    background: var(--sheet); border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: 0 14px 30px -18px rgb(43 39 35 / 0.32);
+  }
+  .chart-title { position: absolute; left: 22px; top: 16px; font: 600 25px/1 var(--serif); letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+  .bars { position: absolute; left: 34px; right: 34px; bottom: 44px; height: 128px; display: flex; align-items: flex-end; justify-content: space-around; border-bottom: 2px solid var(--line); }
+  .bar { position: relative; width: 70px; background: var(--glaze); border-radius: 4px 4px 0 0; }
+  .bar b { position: absolute; left: 50%; bottom: 100%; margin-bottom: 6px; transform: translateX(-50%); font: 500 19px/1 var(--mono); color: var(--glaze-deep); }
+  .bar i { position: absolute; left: 50%; top: 100%; margin-top: 10px; transform: translateX(-50%); font: normal 400 21px/1 var(--serif); color: var(--ink-soft); white-space: nowrap; }
+
+  .mascot { position: absolute; left: 940px; top: 1px; width: 84px; height: 63px; filter: drop-shadow(0 2px 1.5px rgb(43 39 35 / 0.16)); }
+</style>
+</head>
+<body>
+  <main>
+    <article class="sheet" aria-label="A ClayJS sheet named Budget, with a SUM formula and a column chart drawn from its cells">
+      <div class="tabs" aria-label="Sheet tabs">
+        <span class="tab tab-add">+</span>
+        <span class="tab tab-on">Budget</span>
+        <span class="tab">Trips</span>
+      </div>
+      <svg class="dogear" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <path class="dogear-cut" d="M0 0H40V40Z"/>
+        <path class="dogear-shade" d="M0 0V34Q0 40 6 40H40Z" transform="translate(-2 3)"/>
+        <path class="dogear-flap" d="M0 0V34Q0 40 6 40H40Z"/>
+      </svg>
+
+      <p class="fbar"><span class="fbar-ref">B4</span><span class="fbar-fx">fx</span><span class="pu">=</span><span class="tg">SUM</span><span class="pu">(</span><span class="at">B1:B3</span><span class="pu">)</span></p>
+
+      <div class="grid" role="table" aria-label="Budget">
+        <span class="hd"></span><span class="hd">A</span><span class="hd hd-on">B</span><span class="hd">C</span>
+        <span class="hd">1</span><span class="lbl">Rent</span><span class="num">900</span><span></span>
+        <span class="hd">2</span><span class="lbl">Food</span><span class="num">620</span><span></span>
+        <span class="hd">3</span><span class="lbl">Travel</span><span class="num">380</span><span></span>
+        <span class="hd hd-on">4</span><span class="lbl ttl">Total</span><span class="num pick">1,900<span class="handle"></span></span><span></span>
+        <span class="hd"></span><span></span><span></span><span></span>
+        <span class="range" aria-hidden="true"></span>
+      </div>
+
+      <figure class="chart" aria-label="Column chart of B1:B3">
+        <figcaption class="chart-title">Monthly costs</figcaption>
+        <div class="bars">
+          <span class="bar" style="height: 80px"><b>900</b><i>Rent</i></span>
+          <span class="bar" style="height: 55px"><b>620</b><i>Food</i></span>
+          <span class="bar" style="height: 34px"><b>380</b><i>Travel</i></span>
+        </div>
+      </figure>
+    </article>
+    <img class="mascot" src="../../assets/clayjs-mark.svg" alt="" width="84" height="63">
+  </main>
+</body>
+</html>

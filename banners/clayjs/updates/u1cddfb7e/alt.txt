@@ -1,0 +1,1 @@
+A spreadsheet page with tabs named Budget and Trips lists Rent 900, Food 620 and Travel 380, adds them in a selected Total cell with the formula =SUM(B1:B3), and shows the same three costs as green columns in a chart titled Monthly costs.
