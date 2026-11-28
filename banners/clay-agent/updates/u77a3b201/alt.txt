@@ -1,0 +1,1 @@
+A large card from the Hyperclay server at hyperclay.com/mcp shows the tool call create_document with the path "recipes/soup.htmlclay" and an amber "Created" badge, while the orange Claygoo mascot peeks over its top edge.
