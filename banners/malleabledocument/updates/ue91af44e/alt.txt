@@ -1,0 +1,1 @@
+A browser window titled host-test.html shows a host conformance test run against localhost:4321 with "12 passed, 0 failed, 0 skipped" in large green type, beside twelve ticked checks from H1 to H12, such as "stale If-Match gets 412" and "path traversal refused".

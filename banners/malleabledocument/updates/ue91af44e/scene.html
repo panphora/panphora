@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Malleable document spec banner</title>
+<style>
+  :root {
+    --paper: #F1EFEA; --sheet: #FBFAF7; --ink: #2B2723; --ink-soft: #6E675E; --ink-faint: #9B948A;
+    --line: #DDD8CE; --line-soft: #E7E3DA; --glaze: #3E6B52; --glaze-tint: #E4EBE2; --char: #2E2B27; --char-ink: #EDE7DB;
+    --serif: Charter, "Bitstream Charter", Georgia, Cambria, serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 300px; overflow: hidden; }
+  body { position: relative; background: var(--paper); color: var(--ink); font-family: var(--serif); }
+
+  .win { position: absolute; left: 60px; top: 32px; width: 1080px; height: 232px; background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 10px; overflow: hidden; box-shadow: 0 6px 0 var(--line); }
+  .bar { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-bottom: 1.5px solid var(--line); }
+  .bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+  .bar span { margin-left: 8px; font: 12.5px/1 var(--mono); color: var(--ink-soft); }
+  .page { display: flex; height: calc(100% - 30px); }
+
+  .verdict { width: 352px; flex: none; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 0 28px 4px; border-right: 1.5px solid var(--line); }
+  .verdict h3 { font: 600 22px/1 var(--serif); }
+  .count { margin-top: 14px; font: italic 400 56px/1 var(--serif); color: var(--glaze); letter-spacing: -.01em; }
+  .tally { margin-top: 14px; font: 14px/1 var(--mono); color: var(--ink-soft); }
+  .host { margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px 0 10px; background: var(--char); color: var(--char-ink); border-radius: 7px; font: 13.5px/1 var(--mono); }
+  .host svg { width: 20px; height: 24px; flex: none; }
+
+  .checks { flex: 1; display: grid; grid-template-rows: repeat(6, 28px); grid-auto-flow: column; align-content: center; column-gap: 28px; padding: 0 30px 0 32px; }
+  .item { display: flex; align-items: center; gap: 12px; font: 14px/1 var(--mono); white-space: nowrap; }
+  .item b { width: 30px; flex: none; color: var(--glaze); font-weight: 700; }
+  .box { width: 18px; height: 18px; border-radius: 3px; flex: none; display: grid; place-items: center; background: var(--glaze); }
+  .box svg { width: 12px; height: 12px; fill: none; stroke: var(--sheet); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+  <div class="win">
+    <div class="bar"><i></i><i></i><i></i><span>host-test.html</span></div>
+    <div class="page">
+      <div class="verdict">
+        <h3>Host conformance test</h3>
+        <p class="count">12 passed</p>
+        <p class="tally">0 failed · 0 skipped</p>
+        <div class="host">
+          <svg viewBox="0 0 64 76" aria-hidden="true"><g stroke-linejoin="round"><path d="M 13 4 H 42 L 58 20 V 61 C 52 70 44 74.5 35 72.5 C 28 71 24 66.5 18 67.5 C 13 68.5 8.5 66 6 60.5 L 6 11 Q 6 4 13 4 Z" fill="#EDE7DB" stroke="#EDE7DB" stroke-width="3.5"/><path d="M 42 4 L 42 20 L 58 20 Z" fill="#3E6B52" stroke="#EDE7DB" stroke-width="3.5"/></g></svg>
+          localhost:4321
+        </div>
+      </div>
+      <div class="checks">
+        <div class="item"><span class="box"><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.6 9.6 3.6"/></svg></span><b>H1</b>a read returns saved bytes</div>
+        <div class="item"><span class="box"><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.6 9.6 3.6"/></svg></span><b>H2</b>serving never edits the file</div>
+        <div class="item"><span class="box"><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.6 9.6 3.6"/></svg></span><b>H3</b>savetoken is never stored</div>
+        <div class="item"><span class="box"><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.6 9.6 3.6"/></svg></span><b>H4</b>a copy gets a fresh documentid</div>
+        <div class="item"><span class="box"><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.6 9.6 3.6"/></svg></span><b>H5</b>/_/meta answers or 404s</div>
+        <div class="item"><span class="box"><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.6 9.6 3.6"/></svg></span><b>H6</b>/_/meta can't probe files</div>
+        <div class="item"><span class="box"><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.6 9.6 3.6"/></svg></span><b>H7</b>stale If-Match gets 412</div>
+        <div class="item"><span class="box"><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.6 9.6 3.6"/></svg></span><b>H8</b>cross-origin save refused</div>
+        <div class="item"><span class="box"><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.6 9.6 3.6"/></svg></span><b>H9</b>path traversal refused</div>
+        <div class="item"><span class="box"><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.6 9.6 3.6"/></svg></span><b>H10</b>non-HTML body gets 422</div>
+        <div class="item"><span class="box"><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.6 9.6 3.6"/></svg></span><b>H11</b>over-limit body gets 413</div>
+        <div class="item"><span class="box"><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.6 9.6 3.6"/></svg></span><b>H12</b>kill mid-write, file intact</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
