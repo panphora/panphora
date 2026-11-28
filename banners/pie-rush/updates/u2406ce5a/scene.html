@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pie Rush banner</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 300px; overflow: hidden; }
+  body { position: relative; background: #3c87a3 url("../../assets/game.png") center / 1200px 300px no-repeat; font-family: "Trebuchet MS", "Segoe UI", sans-serif; }
+  body::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(14 46 66 / 0.55) 0%, rgb(14 46 66 / 0.3) 38%, transparent 58%), #3c87a3; }
+  svg { position: absolute; inset: 0; width: 1200px; height: 300px; }
+  .toast { position: absolute; left: 58px; top: 38px; }
+  .toast strong { display: block; font-size: 40px; line-height: 1; font-weight: 900; color: #ffd23e; letter-spacing: 1px; text-shadow: 0 4px 0 rgba(0,0,0,.5), 0 0 30px rgba(255, 210, 62, .2); }
+  .toast span { display: block; margin-top: 12px; font-size: 21px; line-height: 1.3; font-weight: 700; color: #9fe7a9; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+  .navy { fill: #0e2e42; }
+  .navy-lit { fill: #1e3a4c; }
+  .gold { fill: #ffd23e; }
+  .mint { fill: #9fe7a9; }
+  .sky-lit { fill: #4e96af; }
+  .foam { fill: rgba(159, 231, 169, .32); }
+  .d06 { fill: rgba(0,0,0,.06); }
+  .d12 { fill: rgba(0,0,0,.12); }
+  .d22 { fill: rgba(0,0,0,.22); }
+  .d38 { fill: rgba(0,0,0,.38); }
+  .d50 { fill: rgba(0,0,0,.5); }
+  .d58 { fill: rgba(0,0,0,.58); }
+  .d70 { fill: rgba(0,0,0,.7); }
+  .aim { fill: none; stroke: #ffd23e; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0 19; }
+  .ring { fill: rgba(255, 210, 62, .22); stroke: #ffd23e; stroke-width: 5; }
+  .ring-in { fill: none; stroke: #ffd23e; stroke-width: 4; }
+  .tail { fill: none; stroke: #0e2e42; stroke-width: 15; }
+  .tail-rings { fill: none; stroke: #9fe7a9; stroke-width: 15; stroke-dasharray: 11 11; stroke-dashoffset: -11; }
+  .streak { stroke: rgba(159, 231, 169, .75); stroke-width: 5; stroke-linecap: round; }
+</style>
+</head>
+<body>
+  <svg viewBox="0 0 1200 300" aria-hidden="true">
+    <defs>
+      <polygon id="ground-top" points="196,258 1210,258 1230,232 216,232"/>
+      <rect id="ground-lip" x="196" y="258" width="1014" height="9"/>
+      <rect id="ground-side" x="196" y="267" width="1014" height="40"/>
+
+      <rect id="cart-front" x="366" y="206" width="108" height="44"/>
+      <polygon id="cart-top" points="366,206 474,206 492,192 384,192"/>
+      <polygon id="cart-side" points="474,206 492,192 492,236 474,250"/>
+
+      <rect id="trunk-front" x="1022" y="160" width="44" height="86"/>
+      <polygon id="trunk-side" points="1066,160 1080,150 1080,236 1066,246"/>
+
+      <rect id="leaf-front" x="918" y="106" width="222" height="58"/>
+      <polygon id="leaf-top" points="918,106 1140,106 1160,90 938,90"/>
+      <polygon id="leaf-side" points="1140,106 1160,90 1160,148 1140,164"/>
+      <rect id="crown-front" x="962" y="72" width="132" height="28"/>
+      <polygon id="crown-top" points="962,72 1094,72 1112,58 980,58"/>
+      <polygon id="crown-side" points="1094,72 1112,58 1112,86 1094,100"/>
+    </defs>
+
+    <polygon class="foam" points="150,262 176,262 186,254 160,254"/>
+    <polygon class="foam" points="112,284 140,284 150,276 122,276"/>
+    <polygon class="foam" points="162,294 186,294 196,286 172,286"/>
+    <polygon class="foam" points="70,270 92,270 100,264 78,264"/>
+
+    <use href="#ground-top" class="mint"/>
+    <use href="#ground-top" class="d06"/>
+    <polygon class="d06" points="236,258 296,258 316,232 256,232"/>
+    <polygon class="d06" points="356,258 416,258 436,232 376,232"/>
+    <polygon class="d06" points="476,258 536,258 556,232 496,232"/>
+    <polygon class="d06" points="596,258 656,258 676,232 616,232"/>
+    <polygon class="d06" points="716,258 776,258 796,232 736,232"/>
+    <polygon class="d06" points="836,258 896,258 916,232 856,232"/>
+    <polygon class="d06" points="956,258 1016,258 1036,232 976,232"/>
+    <polygon class="d06" points="1076,258 1136,258 1156,232 1096,232"/>
+    <use href="#ground-lip" class="mint"/>
+    <use href="#ground-lip" class="d22"/>
+    <use href="#ground-side" class="gold"/>
+    <use href="#ground-side" class="d58"/>
+
+    <ellipse class="ring" cx="952" cy="245" rx="58" ry="10"/>
+    <ellipse class="ring-in" cx="952" cy="245" rx="30" ry="5"/>
+
+    <use href="#trunk-front" class="gold"/>
+    <use href="#trunk-front" class="d50"/>
+    <use href="#trunk-side" class="gold"/>
+    <use href="#trunk-side" class="d70"/>
+    <rect class="d12" x="1032" y="196" width="10" height="10"/>
+    <rect class="d12" x="1048" y="222" width="10" height="10"/>
+
+    <use href="#leaf-front" class="mint"/>
+    <use href="#leaf-front" class="d38"/>
+    <use href="#leaf-top" class="mint"/>
+    <use href="#leaf-top" class="d12"/>
+    <use href="#leaf-side" class="mint"/>
+    <use href="#leaf-side" class="d58"/>
+    <rect class="d12" x="940" y="120" width="30" height="20"/>
+    <rect class="d12" x="1076" y="134" width="34" height="20"/>
+    <rect class="d12" x="1100" y="114" width="24" height="16"/>
+    <use href="#crown-front" class="mint"/>
+    <use href="#crown-front" class="d38"/>
+    <use href="#crown-top" class="mint"/>
+    <use href="#crown-top" class="d12"/>
+    <use href="#crown-side" class="mint"/>
+    <use href="#crown-side" class="d58"/>
+
+    <g>
+      <rect class="navy" x="1027" y="52" width="9" height="14"/>
+      <rect class="navy" x="1040" y="52" width="9" height="14"/>
+      <polygon class="mint" points="1014,42 1022,38 1010,18 1002,22"/>
+      <polygon class="mint" points="1054,38 1062,42 1074,22 1066,18"/>
+      <rect class="gold" x="998" y="13" width="9" height="9"/>
+      <rect class="gold" x="1069" y="13" width="9" height="9"/>
+      <rect class="mint" x="1022" y="35" width="32" height="20"/>
+      <rect class="d12" x="1042" y="35" width="12" height="20"/>
+      <rect class="gold" x="1025" y="14" width="26" height="22"/>
+      <rect class="navy" x="1025" y="11" width="26" height="8"/>
+      <rect class="navy" x="1032" y="22" width="4" height="5"/>
+      <rect class="navy" x="1041" y="22" width="4" height="5"/>
+      <rect class="d12" x="1043" y="14" width="8" height="22"/>
+    </g>
+
+    <g>
+      <rect class="navy" x="994" y="200" width="10" height="24"/>
+      <rect class="navy" x="1000" y="198" width="26" height="10"/>
+      <rect class="sky-lit" x="992" y="178" width="24" height="24"/>
+      <rect class="d22" x="992" y="192" width="24" height="10"/>
+      <polygon class="sky-lit" points="1008,186 1016,182 1028,166 1020,162"/>
+      <rect class="gold" x="1022" y="158" width="9" height="10"/>
+      <rect class="sky-lit" x="1012" y="188" width="14" height="8"/>
+      <rect class="gold" x="1024" y="186" width="8" height="11"/>
+      <rect class="gold" x="993" y="156" width="22" height="22"/>
+      <rect class="navy" x="993" y="156" width="22" height="7"/>
+      <rect class="navy" x="993" y="156" width="8" height="22"/>
+    </g>
+
+    <path class="aim" d="M572,112 Q770,-60 952,236"/>
+
+    <g>
+      <path class="tail" d="M316,240 Q282,238 274,196"/>
+      <path class="tail-rings" d="M316,240 Q282,238 274,196"/>
+      <rect class="navy" x="310" y="206" width="32" height="44"/>
+      <rect class="d22" x="330" y="206" width="12" height="44"/>
+      <polygon class="navy" points="336,212 380,220 378,230 334,222"/>
+      <rect class="mint" x="304" y="174" width="42" height="34"/>
+      <rect class="navy" x="308" y="166" width="10" height="10"/>
+      <rect class="navy" x="330" y="166" width="10" height="10"/>
+      <rect class="navy" x="310" y="184" width="40" height="11"/>
+      <rect class="gold" x="334" y="186" width="7" height="7"/>
+      <rect class="mint" x="346" y="194" width="10" height="10"/>
+      <rect class="navy" x="352" y="192" width="6" height="6"/>
+    </g>
+
+    <g transform="translate(430 196) rotate(-30)">
+      <rect class="navy" x="-60" y="-12" width="16" height="24"/>
+      <rect class="navy" x="-46" y="-26" width="172" height="52"/>
+      <rect class="navy-lit" x="-46" y="-26" width="172" height="11"/>
+      <rect class="d22" x="-46" y="14" width="172" height="12"/>
+      <rect class="gold" x="0" y="-29" width="12" height="58"/>
+      <rect class="gold" x="70" y="-29" width="10" height="58"/>
+      <rect class="gold" x="122" y="-34" width="22" height="68"/>
+      <rect class="d22" x="122" y="18" width="22" height="16"/>
+      <ellipse class="d50" cx="144" cy="0" rx="6" ry="22"/>
+    </g>
+
+    <use href="#cart-front" class="gold"/>
+    <use href="#cart-front" class="d58"/>
+    <use href="#cart-top" class="gold"/>
+    <use href="#cart-top" class="d38"/>
+    <use href="#cart-side" class="gold"/>
+    <use href="#cart-side" class="d70"/>
+    <polygon class="navy" points="382,220 398,220 410,232 410,248 398,260 382,260 370,248 370,232"/>
+    <polygon class="navy" points="446,220 462,220 474,232 474,248 462,260 446,260 434,248 434,232"/>
+    <rect class="gold" x="384" y="234" width="12" height="12"/>
+    <rect class="gold" x="448" y="234" width="12" height="12"/>
+
+    <polygon class="gold" points="584,98 590,108 604,104 594,114 604,124 590,120 584,132 580,120 566,124 576,114 566,104 580,108"/>
+
+    <g transform="translate(811 79) rotate(24)">
+      <line class="streak" x1="-150" y1="8" x2="-114" y2="8"/>
+      <line class="streak" x1="-138" y1="-12" x2="-112" y2="-12"/>
+      <g transform="rotate(-10 -52 0)">
+        <rect class="mint" x="-68" y="-10" width="16" height="20"/>
+        <rect class="navy" x="-84" y="-10" width="16" height="20"/>
+        <rect class="mint" x="-100" y="-9" width="16" height="18"/>
+        <rect class="navy" x="-114" y="-8" width="14" height="16"/>
+      </g>
+      <rect class="navy" x="-50" y="-36" width="12" height="22" transform="rotate(-28 -44 -14)"/>
+      <rect class="navy" x="-50" y="14" width="12" height="22" transform="rotate(28 -44 14)"/>
+      <rect class="navy" x="6" y="-40" width="12" height="24" transform="rotate(34 12 -16)"/>
+      <rect class="navy" x="6" y="16" width="12" height="24" transform="rotate(-34 12 16)"/>
+      <rect class="navy" x="-56" y="-20" width="80" height="42"/>
+      <rect class="navy-lit" x="-56" y="-20" width="80" height="9"/>
+      <rect class="mint" x="14" y="-24" width="46" height="44"/>
+      <rect class="d12" x="14" y="10" width="46" height="10"/>
+      <rect class="navy" x="16" y="-34" width="10" height="11"/>
+      <rect class="navy" x="36" y="-34" width="10" height="11"/>
+      <rect class="navy" x="22" y="-12" width="40" height="13"/>
+      <rect class="gold" x="44" y="-10" width="8" height="8"/>
+      <rect class="mint" x="58" y="-2" width="14" height="16"/>
+      <rect class="navy" x="68" y="-6" width="8" height="8"/>
+      <rect class="d50" x="56" y="10" width="14" height="6"/>
+    </g>
+  </svg>
+  <div class="toast"><strong>Raccoon cannon ready!</strong><span>Dodge the rings on the ground.</span></div>
+</body>
+</html>
