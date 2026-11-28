@@ -1,0 +1,1 @@
+A spreadsheet of a small trip budget, sorted by cost from highest to lowest, with dropdown status chips for each item, a total row computed by the formula =SUM(C2:C4), and a bar chart of the three costs beside it.

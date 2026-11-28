@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sapjs banner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fbf8f1; --ink: #1f1c17; --ink-2: #4d473d; --ink-3: #7c7466; --rule: #e2d9c7;
+    --accent: #b4532a; --accent-soft: #f2dfd2; --code-bg: #efe8da;
+    --mono: "JetBrains Mono", ui-monospace, monospace; --serif: "Newsreader", Georgia, serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 300px; overflow: hidden; }
+  body {
+    position: relative; color: var(--ink); font-family: var(--serif);
+    background: radial-gradient(640px 300px at 75% 50%, #f6efe1, transparent 70%), var(--paper);
+  }
+  .card {
+    position: absolute; left: 40px; top: 30px; width: 1120px; height: 240px; padding: 20px 40px;
+    background: var(--code-bg); border: 1px solid var(--rule); border-radius: 12px;
+    display: grid; grid-template-columns: auto 1fr auto; grid-auto-rows: 50px; align-items: center;
+    font-family: var(--mono); font-size: 30px; color: var(--ink-3); white-space: pre;
+  }
+  .a { color: var(--accent); font-weight: 600; }
+  .v { color: var(--ink-2); }
+  .t { color: var(--ink); }
+  .own { color: var(--accent); font-weight: 600; background: color-mix(in oklab, var(--accent-soft), var(--accent) 14%); border-radius: 6px; padding: 2px 6px; margin: 0 -2px; }
+  .arrow { width: 56px; height: 36px; justify-self: center; }
+</style>
+</head>
+<body>
+<div class="card" aria-hidden="true">
+  <div><span class="t">Sap.use</span>({</div><div></div><div>&lt;tr <span class="a">item</span>&gt;</div>
+  <div>  <span class="v">directives</span>: { <span class="own">money</span>: &hellip; },</div>
+  <svg class="arrow" viewBox="0 0 56 36"><path d="M4 18h40" stroke="#b4532a" stroke-width="3.5" stroke-linecap="round"/><path d="M34 7l12 11-12 11" fill="none" stroke="#b4532a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div>  &lt;td <span class="own">money</span>=<span class="v">"price"</span>&gt;</div>
+  <div>  <span class="v">helpers</span>: { <span class="own">ago</span>: &hellip; },</div>
+  <svg class="arrow" viewBox="0 0 56 36"><path d="M4 18h40" stroke="#b4532a" stroke-width="3.5" stroke-linecap="round"/><path d="M34 7l12 11-12 11" fill="none" stroke="#b4532a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div>  &lt;td <span class="a">text</span>=<span class="v">"<span class="own">ago</span>(paid)"</span>&gt;</div>
+  <div>});</div><div></div><div>&lt;/tr&gt;</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,1 @@
+A code card shows a sapjs plugin, defined with Sap.use, that adds a "money" attribute and an "ago" helper, with arrows pointing to table markup that uses them as money="price" and text="ago(paid)".
