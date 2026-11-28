@@ -1,0 +1,1 @@
+A beveled app window with a file tree on the left, where index.html is selected, and a code editor on the right that shows the markup for an app shell, a file tree, a code editor and a table.

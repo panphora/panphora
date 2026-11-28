@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" style="color-scheme: light">
+<head>
+<meta charset="utf-8">
+<title>Bevel banner</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
+<link rel="stylesheet" href="../../assets/bevel.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { width: 1200px; height: 300px; overflow: hidden; margin: 0; }
+  body { position: relative; background: var(--bevel-ground); color: var(--bevel-ink); font-family: var(--bevel-font-sans); }
+  .sheet { position: absolute; left: 52px; top: 21px; width: 1096px; border: 1px solid var(--bevel-line-2); background: var(--bevel-surface); }
+
+  .tools { display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; border-bottom: 1px solid var(--bevel-line-2); background: var(--bevel-ground); }
+  .tools .bevel-toolbar__group { gap: 3px; }
+  .tools .bevel-toolbar__icon { inline-size: 32px; block-size: 32px; font-size: 16px; }
+  .tools .bevel-toolbar__icon + .bevel-toolbar__icon { margin-inline-start: 0; }
+  .tools .bevel-toolbar__separator { block-size: 22px; margin-inline: 6px; }
+  .tools .bevel-button { height: 32px; padding: 0 11px; gap: 6px; font-size: 16px; line-height: 1; }
+  .tools svg { width: 17px; height: 17px; }
+  .tools .caret { width: 12px; height: 12px; }
+  .tools .b { font-weight: 600; }
+  .tools .i { font-family: var(--bevel-font-serif); font-style: italic; font-size: 19px; }
+
+  .grid { position: relative; display: grid; grid-template-columns: 52px 280px 190px 190px 190px 1fr; grid-template-rows: 26px 30px repeat(4, 30px); }
+  .grid > span { display: flex; align-items: center; padding: 0 12px; border-right: 1px solid var(--bevel-line); border-bottom: 1px solid var(--bevel-line); font-size: 16px; white-space: nowrap; }
+  .grid > .n { justify-content: flex-end; font-family: var(--bevel-font-mono); font-size: 16px; font-variant-numeric: tabular-nums; }
+  .grid > .c { justify-content: center; padding: 0; border-color: var(--bevel-line-2); background: var(--bevel-sunk); color: var(--bevel-muted); font: 500 16px/1 var(--bevel-font-mono); }
+  .grid > .c.on { background: var(--bevel-brass-soft); color: var(--bevel-brass); font-weight: 600; }
+  .grid > .h { border-bottom: 2px solid var(--bevel-line-3); background: var(--bevel-ground); font-weight: 600; }
+  .grid > .sel { background: var(--bevel-brass-soft); }
+  .grid > .last { border-right: 0; }
+  .range { grid-column: 3 / 4; grid-row: 4 / 7; position: absolute; inset: -1px 0 0 -1px; z-index: 1; border: 2px solid var(--bevel-brass); pointer-events: none; }
+  .range i { position: absolute; right: -6px; bottom: -6px; width: 10px; height: 10px; border: 2px solid var(--bevel-surface); background: var(--bevel-brass); }
+
+  .tabs { display: flex; align-items: stretch; justify-content: space-between; height: 36px; padding: 0 12px; border-top: 1px solid var(--bevel-line-2); background: var(--bevel-sunk); }
+  .tabs .list { display: flex; gap: 2px; }
+  .tabs .tab { display: flex; align-items: center; padding: 0 18px; border-left: 1px solid var(--bevel-line-2); border-right: 1px solid var(--bevel-line-2); color: var(--bevel-muted); font: 500 16px/1 var(--bevel-font-sans); }
+  .tabs .tab.on { margin-top: -1px; border-top: 1px solid var(--bevel-surface); background: var(--bevel-surface); color: var(--bevel-brass); font-weight: 600; }
+  .tabs .add { display: flex; align-items: center; padding: 0 12px; color: var(--bevel-muted); font: 500 20px/1 var(--bevel-font-sans); }
+  .tabs .status { display: flex; align-items: center; gap: 24px; color: var(--bevel-ink-2); font: 16px/1 var(--bevel-font-mono); font-variant-numeric: tabular-nums; }
+  .tabs .status b { color: var(--bevel-ink); font-weight: 600; }
+</style>
+</head>
+<body>
+  <section class="sheet" aria-hidden="true">
+    <div class="tools">
+      <div class="bevel-toolbar__group">
+        <span class="bevel-toolbar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>
+        <span class="bevel-toolbar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></span>
+      </div>
+      <span class="bevel-toolbar__separator"></span>
+      <div class="bevel-toolbar__group">
+        <span class="bevel-button">Currency <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="bevel-button">.0</span>
+        <span class="bevel-button">.00</span>
+      </div>
+      <span class="bevel-toolbar__separator"></span>
+      <div class="bevel-toolbar__group">
+        <span class="bevel-toolbar__icon b" aria-pressed="true">B</span>
+        <span class="bevel-toolbar__icon i">I</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <span class="c"></span><span class="c">A</span><span class="c on">B</span><span class="c">C</span><span class="c">D</span><span class="c last">E</span>
+      <span class="c">1</span><span class="h">Item</span><span class="h">Planned</span><span class="h">Spent</span><span class="h">Left</span><span class="h last"></span>
+      <span class="c">2</span><span>Rent</span><span class="n">1,200.00</span><span class="n">1,200.00</span><span class="n">0.00</span><span class="last"></span>
+      <span class="c on">3</span><span>Groceries</span><span class="n sel">420.00</span><span class="n">388.15</span><span class="n">31.85</span><span class="last"></span>
+      <span class="c on">4</span><span>Transport</span><span class="n sel">160.00</span><span class="n">142.60</span><span class="n">17.40</span><span class="last"></span>
+      <span class="c on">5</span><span>Utilities</span><span class="n sel">210.00</span><span class="n">226.30</span><span class="n">-16.30</span><span class="last"></span>
+      <div class="range"><i></i></div>
+    </div>
+
+    <div class="tabs">
+      <div class="list">
+        <span class="tab on">Budget</span>
+        <span class="tab">Trips</span>
+        <span class="add">+</span>
+      </div>
+      <div class="status"><span>Sum <b>790.00</b></span><span>Count <b>3</b></span></div>
+    </div>
+  </section>
+</body>
+</html>

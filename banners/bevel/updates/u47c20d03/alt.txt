@@ -1,0 +1,1 @@
+A cream spreadsheet in the Bevel style, with beveled undo, currency, decimal and bold buttons above a budget grid of rent, groceries, transport and utilities, where three planned amounts are selected in a brass box and the bar below shows Sum 790.00 and Count 3.

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" style="color-scheme: light">
+<head>
+<meta charset="utf-8">
+<title>Bevel banner</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
+<link rel="stylesheet" href="../../assets/bevel.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { width: 1200px; height: 300px; overflow: hidden; margin: 0; }
+  body { position: relative; background: var(--bevel-ground); color: var(--bevel-ink); font-family: var(--bevel-font-sans); }
+  .window { position: absolute; left: 38px; top: 18px; width: 806px; height: 240px; zoom: 1.36; }
+  .window.bevel-app-shell { min-block-size: 0; }
+  .window .bevel-app-shell__bar { min-block-size: 44px; padding: 0 12px 0 16px; }
+  .window .bevel-app-shell__side { flex-basis: 214px; }
+  .window .bevel-file-tree { overflow: hidden; padding-block: 6px; }
+  .window .bevel-file-tree__row[aria-selected="true"]::after { content: none; }
+  .window .bevel-app-shell__main { display: flex; }
+  .window .bevel-code-editor { flex: 1; border: 0; }
+  .window .bevel-code-editor__tab { padding-inline-end: 14px; }
+  .window .bevel-code-editor__sample { white-space: pre; overflow: hidden; }
+</style>
+</head>
+<body>
+  <div class="window bevel-app-shell" aria-hidden="true">
+    <header class="bevel-app-shell__bar">
+      <span class="bevel-app-shell__brand"><span class="bevel-app-shell__mark"><svg aria-hidden="true" height="26" width="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z"/></svg></span><span class="bevel-app-shell__word">Northstar</span></span>
+      <span class="bevel-app-shell__rule"></span>
+      <nav class="bevel-seg bevel-seg--links bevel-app-shell__tabs"><span class="bevel-button" aria-current="page"><span class="bevel-button__label">Code</span></span><span class="bevel-button"><span class="bevel-button__label">Preview</span></span><span class="bevel-button"><span class="bevel-button__label">History</span></span></nav>
+      <span class="bevel-app-shell__spacer"></span>
+      <button type="button" class="bevel-button bevel-button--primary"><span class="bevel-button__label">Publish</span></button>
+    </header>
+    <div class="bevel-app-shell__body">
+      <aside class="bevel-app-shell__side">
+        <div class="bevel-file-tree">
+          <div class="bevel-file-tree__row" aria-expanded="true"><span class="bevel-file-tree__caret"><svg aria-hidden="true" height="11" width="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.18" stroke-linecap="square" stroke-linejoin="miter"><path d="m9 5 7 7-7 7"/></svg></span><span class="bevel-file-tree__icon"><svg class="bevel-file-tree__folder-shut" aria-hidden="true" height="16" width="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 7V4h6l3 3h9v13H3Z"/></svg><svg class="bevel-file-tree__folder-open" aria-hidden="true" height="16" width="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 20V4h6l3 3h9v4M3 20h15l4-9H7Z"/></svg></span><span class="bevel-file-tree__name">site</span></div>
+          <div class="bevel-file-tree__row" aria-selected="true"><span class="bevel-file-tree__indent"></span><span class="bevel-file-tree__caret"></span><span class="bevel-file-tree__icon"><svg aria-hidden="true" height="16" width="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 3h9l5 5v13H5ZM14 3v6h5"/></svg></span><span class="bevel-file-tree__name">index.html</span></div>
+          <div class="bevel-file-tree__row"><span class="bevel-file-tree__indent"></span><span class="bevel-file-tree__caret"></span><span class="bevel-file-tree__icon"><svg aria-hidden="true" height="16" width="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 3h9l5 5v13H5ZM14 3v6h5"/></svg></span><span class="bevel-file-tree__name">app.css</span></div>
+          <div class="bevel-file-tree__row" aria-expanded="false"><span class="bevel-file-tree__indent"></span><span class="bevel-file-tree__caret"><svg aria-hidden="true" height="11" width="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.18" stroke-linecap="square" stroke-linejoin="miter"><path d="m9 5 7 7-7 7"/></svg></span><span class="bevel-file-tree__icon"><svg class="bevel-file-tree__folder-shut" aria-hidden="true" height="16" width="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 7V4h6l3 3h9v13H3Z"/></svg><svg class="bevel-file-tree__folder-open" aria-hidden="true" height="16" width="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 20V4h6l3 3h9v4M3 20h15l4-9H7Z"/></svg></span><span class="bevel-file-tree__name">assets</span></div>
+          <div class="bevel-file-tree__row" aria-expanded="false"><span class="bevel-file-tree__caret"><svg aria-hidden="true" height="11" width="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.18" stroke-linecap="square" stroke-linejoin="miter"><path d="m9 5 7 7-7 7"/></svg></span><span class="bevel-file-tree__icon"><svg class="bevel-file-tree__folder-shut" aria-hidden="true" height="16" width="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 7V4h6l3 3h9v13H3Z"/></svg><svg class="bevel-file-tree__folder-open" aria-hidden="true" height="16" width="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 20V4h6l3 3h9v4M3 20h15l4-9H7Z"/></svg></span><span class="bevel-file-tree__name">drafts</span></div>
+        </div>
+      </aside>
+      <div class="bevel-app-shell__main">
+        <div class="bevel-code-editor">
+          <div class="bevel-code-editor__tab"><span class="bevel-code-editor__name">index.html</span><i class="bevel-code-editor__dot"></i><span class="bevel-code-editor__spacer"></span><span class="bevel-code-editor__host">northstar.site</span></div>
+          <div class="bevel-code-editor__surface"><pre class="bevel-code-editor__sample"><code><span class="bevel-code-editor__line" data-line="1"><span class="bevel-code-editor__punct">&lt;</span><span class="bevel-code-editor__tag">div</span> <span class="bevel-code-editor__attr">class</span><span class="bevel-code-editor__punct">=</span><span class="bevel-code-editor__string">"bevel-app-shell"</span><span class="bevel-code-editor__punct">&gt;</span></span><span class="bevel-code-editor__line" data-line="2">  <span class="bevel-code-editor__punct">&lt;</span><span class="bevel-code-editor__tag">aside</span> <span class="bevel-code-editor__attr">class</span><span class="bevel-code-editor__punct">=</span><span class="bevel-code-editor__string">"bevel-file-tree"</span><span class="bevel-code-editor__punct">&gt;</span><span class="bevel-code-editor__punct">&lt;/</span><span class="bevel-code-editor__tag">aside</span><span class="bevel-code-editor__punct">&gt;</span></span><span class="bevel-code-editor__line" data-line="3">  <span class="bevel-code-editor__punct">&lt;</span><span class="bevel-code-editor__tag">main</span> <span class="bevel-code-editor__attr">class</span><span class="bevel-code-editor__punct">=</span><span class="bevel-code-editor__string">"bevel-app-shell__main"</span><span class="bevel-code-editor__punct">&gt;</span></span><span class="bevel-code-editor__line" data-line="4">    <span class="bevel-code-editor__punct">&lt;</span><span class="bevel-code-editor__tag">div</span> <span class="bevel-code-editor__attr">class</span><span class="bevel-code-editor__punct">=</span><span class="bevel-code-editor__string">"bevel-code-editor"</span><span class="bevel-code-editor__punct">&gt;</span><span class="bevel-code-editor__punct">&lt;/</span><span class="bevel-code-editor__tag">div</span><span class="bevel-code-editor__punct">&gt;</span></span><span class="bevel-code-editor__line" data-line="5">    <span class="bevel-code-editor__punct">&lt;</span><span class="bevel-code-editor__tag">table</span> <span class="bevel-code-editor__attr">class</span><span class="bevel-code-editor__punct">=</span><span class="bevel-code-editor__string">"bevel-table"</span><span class="bevel-code-editor__punct">&gt;</span><span class="bevel-code-editor__punct">&lt;/</span><span class="bevel-code-editor__tag">table</span><span class="bevel-code-editor__punct">&gt;</span></span><span class="bevel-code-editor__line" data-line="6">  <span class="bevel-code-editor__punct">&lt;/</span><span class="bevel-code-editor__tag">main</span><span class="bevel-code-editor__punct">&gt;</span></span><span class="bevel-code-editor__line" data-line="7"><span class="bevel-code-editor__punct">&lt;/</span><span class="bevel-code-editor__tag">div</span><span class="bevel-code-editor__punct">&gt;</span></span></code></pre></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
