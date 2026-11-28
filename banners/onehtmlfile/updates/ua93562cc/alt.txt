@@ -1,0 +1,1 @@
+A One HTML File browser window shows two apps marked New side by side: Block editor, where a "Packing list" block is being dragged into a trip checklist, and What The Func Changed, where a code diff changing "return price" to "return price * qty" sits beside a plain English note saying it now charge
