@@ -4,6 +4,9 @@
 //   node scripts/build-site.mjs           writes the site into LOCAL_APPS (Hyperclay Local syncs it to production)
 //   node scripts/build-site.mjs --out DIR writes the same files under DIR instead, for a dry run
 //
+// Either way it refuses when the new page would drop a project or an update line that is live now, and lists
+// them. Pass --allow-removed when the removal is meant. --no-optimize skips PNG compression, for a quick dry run.
+//
 // The like and notify controls stay hidden until "revealReactions": true is set in site/meta.json (or
 // --reveal-reactions is passed), and revealing refuses a source page that still has the in-memory stub.
 //
@@ -21,11 +24,13 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SOURCE_DIR = join(homedir(), 'htmlfile/20261029-panphora-bakeoff');
-const SOURCE = process.env.PANPHORA_SOURCE || join(SOURCE_DIR, 'seat-argon-v2/index.htmlclay');
+const SOURCE = process.env.PANPHORA_SOURCE || join(homedir(), 'htmlfile/20261029-panphora-bakeoff/seat-argon-v2/index.htmlclay');
+const SOURCE_DIR = join(dirname(SOURCE), '..');
+const LIVE_PAGE = process.env.PANPHORA_LIVE_PAGE || join(homedir(), 'Documents/GitHub/hyper/LOCAL_APPS/core/panphora.html');
 const SOCIAL = join(REPO, 'social');
 const META = JSON.parse(readFileSync(join(REPO, 'site/meta.json'), 'utf8'));
 
+const optimize = !process.argv.includes('--no-optimize');
 const revealReactions = META.revealReactions === true || process.argv.includes('--reveal-reactions');
 const outFlag = process.argv.indexOf('--out');
 const ROOT = outFlag > -1 ? process.argv[outFlag + 1] : join(homedir(), 'Documents/GitHub/hyper/LOCAL_APPS');
@@ -50,8 +55,9 @@ for (const dir of [dirname(OUT_PAGE), OUT_UPLOADS, OUT_BANNERS]) mkdirSync(dir, 
 
 const upload = (src, name) => {
   const dest = join(OUT_UPLOADS, name);
+  mkdirSync(dirname(dest), { recursive: true });
   copyFileSync(src, dest);
-  if (name.endsWith('.png')) execFileSync('oxipng', ['-o', '4', '--strip', 'safe', '-q', dest]);
+  if (optimize && name.endsWith('.png')) execFileSync('oxipng', ['-o', '4', '--strip', 'safe', '-q', dest]);
   return `${UPLOAD_URL}/${name}?v=${short(readFileSync(dest))}`;
 };
 
@@ -59,6 +65,25 @@ let html = readFileSync(SOURCE, 'utf8');
 
 if (revealReactions && (!html.includes('id="panphora-client"') || html.includes('stub until'))) {
   throw new Error('refusing to reveal the like and notify controls: the source page still has the in-memory stub instead of the panphora client');
+}
+
+// A line that has an id is followed by its id, so rewording it is not a removal.
+const linesOf = (page) => {
+  const found = [];
+  for (const article of page.split('<article ').slice(1)) {
+    const entry = /\bdata-id="([^"]+)"/.exec(article)?.[1];
+    if (!entry) continue;
+    found.push({ keys: [entry], label: `project ${entry}` });
+    for (const [, id, text] of article.matchAll(/<li class="entry-update[^"]*"(?: data-id="([^"]+)")?>[\s\S]*?<span class="update-text">([\s\S]*?)<\/span>/g)) {
+      found.push({ keys: [`${entry}: ${text}`, ...(id ? [`${entry}#${id}`] : [])], label: `${entry}: ${text}` });
+    }
+  }
+  return found;
+};
+if (existsSync(LIVE_PAGE) && !process.argv.includes('--allow-removed')) {
+  const next = new Set(linesOf(html).flatMap((line) => line.keys));
+  const gone = linesOf(readFileSync(LIVE_PAGE, 'utf8')).filter((line) => !next.has(line.keys.at(-1)));
+  if (gone.length) throw new Error(`this build would remove ${gone.length} project(s) or line(s) that are live now (pass --allow-removed if that is meant):\n${gone.map((line) => line.label).join('\n')}`);
 }
 
 html = replaceOnce(html, /<html\b[^>]*>/, '<html lang="en">', '<html> tag');
@@ -118,7 +143,7 @@ html = html.replace(/src="\.\.\/assets\/([a-z0-9-]+)-banner\/index\.html(?:\?v=\
 });
 
 const images = new Set();
-html = html.replace(/src="\.\.\/assets\/([^"?]+\.(?:png|jpe?g|gif|webp|mp4))(?:\?v=\d+)?"/g, (_, name) => {
+html = html.replace(/src="\.\.\/assets\/([^"?]+\.(?:png|jpe?g|gif|webp|svg|mp4))(?:\?v=\d+)?"/g, (_, name) => {
   images.add(name);
   return `src="${upload(join(SOURCE_DIR, 'assets', name), name)}"`;
 });
