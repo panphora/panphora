@@ -1,0 +1,1 @@
+A folder named fernhill holding a site.json file, with its pages index.html, menu.html and about.html each pointing by an arrow to a clean web address: fernhill.com, fernhill.com/menu and fernhill.com/about.

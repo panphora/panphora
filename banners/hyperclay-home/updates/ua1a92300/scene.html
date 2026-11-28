@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New hyperclay.com homepage banner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EFF1F4; --surface: #F7F8FA; --grid: #E0E4EA; --hairline: #C9CFD8; --ink: #232B36; --ink-soft: #5C6675;
+    --amber: #D98E2B; --amber-deep: #8F5A10; --amber-glow: #F7E3BF; --goo: #D98E2B;
+    --mono: "IBM Plex Mono", ui-monospace, monospace; --sans: "Inter", -apple-system, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 300px; overflow: hidden; }
+  body {
+    position: relative; color: var(--ink); font-family: var(--sans);
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
+      var(--paper);
+  }
+
+  .bar { position: absolute; left: 64px; top: 100px; width: 1066px; height: 112px; display: flex; align-items: center; gap: 22px; padding: 0 26px 0 24px; background: var(--surface); border: 2px solid var(--ink); border-radius: 56px; box-shadow: 8px 8px 0 var(--ink); }
+  .lock { flex: none; width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; background: var(--amber-glow); color: var(--amber-deep); }
+  .lock svg { width: 34px; height: 34px; }
+  .url { font-family: var(--mono); font-size: 46px; letter-spacing: -0.02em; white-space: nowrap; }
+  .url b { font-weight: 600; color: var(--ink); }
+  .url span { font-weight: 400; color: var(--ink-soft); }
+  .grow { flex: 1; }
+  .live { flex: none; display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 24px; border-radius: 27px; background: var(--amber-glow); color: var(--amber-deep); font-family: var(--mono); font-size: 26px; font-weight: 600; }
+  .live i { width: 14px; height: 14px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px rgb(217 142 43 / 0.25); }
+
+  .file { position: absolute; left: 196px; top: 40px; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px 0 14px; background: var(--surface); border: 1.5px solid var(--ink); border-radius: 8px; font-family: var(--mono); font-size: 20px; font-weight: 500; transform: rotate(-4deg); box-shadow: 0 12px 20px -10px rgb(35 43 54 / 0.45); z-index: 2; }
+  .file svg { width: 22px; height: 22px; }
+  .hand { position: absolute; left: 330px; top: 70px; width: 34px; height: 34px; z-index: 5; }
+
+  .under { position: absolute; left: 112px; right: 98px; top: 238px; display: flex; align-items: center; gap: 10px; font-size: 18px; color: var(--ink-soft); }
+  .under svg { width: 18px; height: 18px; }
+  .keep { margin-left: auto; height: 34px; display: flex; align-items: center; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 17px; background: var(--surface); color: var(--ink); font-size: 16px; font-weight: 500; }
+
+  .goo { position: absolute; left: 930px; top: 48px; width: 96px; height: 59px; color: var(--goo); z-index: 3; }
+  .goo svg { width: 100%; height: 100%; overflow: visible; }
+</style>
+</head>
+<body>
+  <div class="file" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#232B36" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2.8h8l4.2 4.2V21.2H6z"/><path d="M14 2.8V7h4.2"/></svg>menu.html</div>
+  <svg class="hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#232B36" stroke="#F7F8FA" stroke-width="1.6" stroke-linejoin="round"/></svg>
+
+  <div class="bar">
+    <span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+    <span class="url"><b>k7m2qx</b><span>.hyperclaydrop.com</span></span>
+    <span class="grow"></span>
+    <span class="live"><i></i>live</span>
+  </div>
+
+  <div class="under">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#5C6675" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+    <span>Private to you for now</span>
+    <span class="keep">Keep this file</span>
+  </div>
+
+  <div class="goo" aria-hidden="true">
+    <svg viewBox="-45.87 -57.96 100.26 60.98"><ellipse cx="4.5" cy="-24.5" rx="16" ry="13.5" fill="#221503"/><path fill="currentColor" fill-rule="evenodd" d="M44.35 -4.56C41.35 -1.76 30 4.5 22 4.5C15 4.5 10 1.2 5 1.2C0 1.2 -8 7.5 -16 7.5C-24 7.5 -25.53 0.09 -31.72 -2.25Q-36.88 -4.2 -39.87 -9.12Q-42.87 -14.03 -42.8 -19.61Q-42.74 -25.18 -40.43 -29.94Q-38.12 -34.69 -34.82 -38.78Q-31.52 -42.87 -27.25 -45.6Q-22.98 -48.33 -18.35 -50.59Q-13.73 -52.85 -8.7 -53.88Q-3.68 -54.91 1.32 -54.93Q6.32 -54.96 11.44 -54.56Q16.55 -54.16 21.35 -52.2Q26.16 -50.24 30.69 -48.01Q35.22 -45.78 38.99 -42.18Q42.76 -38.59 45.67 -34.37Q48.59 -30.15 49.99 -24.87Q51.39 -19.59 50.04 -14.09Q48.68 -8.6 44.35 -4.56ZM0.66 -30.49C0.5 -28.73 -0.88 -27.42 -2.42 -27.57C-3.96 -27.71 -5.08 -29.25 -4.91 -31.01C-4.75 -32.77 -3.36 -34.08 -1.83 -33.94C-0.29 -33.79 0.83 -32.25 0.66 -30.49ZM13.61 -29.28C13.44 -27.52 12.06 -26.21 10.52 -26.35C8.98 -26.5 7.87 -28.04 8.03 -29.8C8.2 -31.56 9.58 -32.87 11.12 -32.73C12.66 -32.58 13.77 -31.04 13.61 -29.28ZM-1.23 -17.71Q-0.62 -17.35 -0.03 -17.08Q0.56 -16.81 1.15 -16.54Q1.73 -16.28 2.4 -16Q3.07 -15.72 3.87 -15.6Q4.66 -15.48 5.4 -15.55Q6.13 -15.62 6.77 -15.79Q7.41 -15.96 7.97 -16.23Q8.53 -16.5 9 -16.91Q9.46 -17.32 9.73 -17.9Q9.99 -18.47 10.08 -19.12Q10.17 -19.77 10.08 -20.42Q9.99 -21.06 9.45 -21.32Q8.91 -21.58 8.27 -21.38Q7.63 -21.17 6.99 -20.91Q6.36 -20.65 5.7 -20.61Q5.04 -20.56 4.33 -20.73Q3.62 -20.9 2.92 -21.14Q2.23 -21.39 1.54 -21.68Q0.85 -21.97 0.16 -22.27Q-0.52 -22.56 -1.22 -22.79Q-1.92 -23.03 -2.49 -22.61Q-3.05 -22.19 -3.23 -21.5Q-3.4 -20.81 -3.2 -20.09Q-3.01 -19.38 -3.02 -19.15Q-3.02 -18.93 -2.42 -18.5Q-1.83 -18.06 -1.23 -17.71Z"/></svg>
+  </div>
+</body>
+</html>

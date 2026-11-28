@@ -1,0 +1,1 @@
+A Hyperclay file list for an invoices folder, where a new blank file tagged "blank" sits under invoice-november.html with its name open in an inline edit box, typed as invoice-december.html.
