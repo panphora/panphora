@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OverType banner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Yellowtail&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --night: #121833; --grid: rgb(120 140 230 / 0.13); --violet: #6a5cf5; --pink: #e0468f; --gold: #f6c62c; --glass-ink: #a9b6ff; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 300px; overflow: hidden; }
+  body {
+    position: relative; font-family: "Inter", system-ui, sans-serif;
+    background:
+      radial-gradient(420px 260px at 72% 70%, rgb(122 92 255 / 0.28), transparent 70%),
+      radial-gradient(500px 300px at 15% 20%, rgb(60 90 200 / 0.18), transparent 70%),
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 44px 44px,
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 44px 44px,
+      var(--night);
+  }
+  .scene { position: absolute; inset: 0; perspective: 1400px; }
+  .layer {
+    position: absolute; border-radius: 14px;
+    transform: rotateX(7deg) rotateY(-7deg) rotateZ(-2deg); transform-style: preserve-3d;
+  }
+  .glass {
+    left: 196px; top: 30px; width: 880px; height: 212px;
+    background: rgb(150 170 255 / 0.07); border: 1.5px solid rgb(140 165 255 / 0.65);
+    box-shadow: 0 0 0 1px rgb(140 165 255 / 0.12), 0 0 40px rgb(110 130 255 / 0.25), inset 0 0 30px rgb(140 160 255 / 0.08);
+  }
+  .editor {
+    left: 164px; top: 46px; width: 880px; height: 212px; padding: 16px 44px;
+    background: #fbfaff; box-shadow: 0 30px 50px -20px rgb(0 0 0 / 0.6);
+    color: #23233a; font-size: 40px; line-height: 1.45; text-align: start;
+  }
+  .editor .h { font-size: 44px; font-weight: 800; color: #1c1c30; }
+  .editor .hash { color: #d9502e; }
+  .editor .mk { color: rgb(35 35 58 / 0.42); }
+  .editor .lnk { color: var(--violet); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+  .editor .url { color: rgb(35 35 58 / 0.42); font-size: 34px; }
+  .editor .caret { display: inline-block; width: 3px; height: 44px; background: var(--violet); vertical-align: -8px; margin: 0 3px; }
+  .tag { position: absolute; padding: 9px 18px; border-radius: 8px; font-size: 22px; font-weight: 700; letter-spacing: 1.2px; color: #fff; white-space: nowrap; }
+  .tag.t1 { left: 150px; top: 30px; background: var(--violet); box-shadow: 0 8px 22px -6px rgb(106 92 245 / 0.8); transform: rotate(-7deg); font-family: ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0; }
+  .tag.t2 { left: 690px; top: 242px; background: var(--pink); box-shadow: 0 8px 22px -6px rgb(224 70 143 / 0.8); transform: rotate(-4deg); text-transform: uppercase; }
+</style>
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <div class="layer glass"></div>
+    <div class="layer editor" dir="rtl" lang="ar">
+      <div class="h"><span class="hash">#</span> قائمة التسوق</div>
+      <div><span class="mk">-</span> خبز وحليب</div>
+      <div><span class="mk">-</span> <span class="mk">[</span><span class="lnk">خريطة المتجر</span><span class="mk">](</span><span class="url">https://example.com/map</span><span class="mk">)</span><span class="caret"></span></div>
+    </div>
+    <div class="tag t1">{ dir: 'rtl', proportional: true }</div>
+    <div class="tag t2">Link paste</div>
+  </div>
+</body>
+</html>

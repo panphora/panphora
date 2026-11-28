@@ -1,0 +1,1 @@
+A white OverType editor card holds an Arabic shopping list written right to left, whose last line is a link made by pasting https://example.com/map over the words for "store map", with a violet tag reading { dir: 'rtl', proportional: true } and a pink tag reading Link paste.
