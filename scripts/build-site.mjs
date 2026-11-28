@@ -53,12 +53,22 @@ const replaceOnce = (html, pattern, replacement, what) => {
 
 for (const dir of [dirname(OUT_PAGE), OUT_UPLOADS, OUT_BANNERS]) mkdirSync(dir, { recursive: true });
 
+// An upload whose source has not changed since the last build is left alone, so a build after one
+// new line rewrites one file instead of compressing every image again.
+const CACHE_FILE = process.env.PANPHORA_BUILD_CACHE || join(REPO, '.cache/uploads.json');
+const cache = existsSync(CACHE_FILE) ? JSON.parse(readFileSync(CACHE_FILE, 'utf8')) : {};
 const upload = (src, name) => {
   const dest = join(OUT_UPLOADS, name);
-  mkdirSync(dirname(dest), { recursive: true });
-  copyFileSync(src, dest);
-  if (optimize && name.endsWith('.png')) execFileSync('oxipng', ['-o', '4', '--strip', 'safe', '-q', dest]);
-  return `${UPLOAD_URL}/${name}?v=${short(readFileSync(dest))}`;
+  const from = short(readFileSync(src));
+  const known = cache[dest];
+  const current = known && known.from === from && (known.optimized || !optimize) && existsSync(dest) && short(readFileSync(dest)) === known.to;
+  if (!current) {
+    mkdirSync(dirname(dest), { recursive: true });
+    copyFileSync(src, dest);
+    if (optimize && name.endsWith('.png')) execFileSync('oxipng', ['-o', '4', '--strip', 'safe', '-q', dest]);
+    cache[dest] = { from, to: short(readFileSync(dest)), optimized: optimize };
+  }
+  return `${UPLOAD_URL}/${name}?v=${cache[dest].to}`;
 };
 
 let html = readFileSync(SOURCE, 'utf8');
@@ -157,6 +167,8 @@ for (const marker of ['clay.js', 'redpen.js', 'opens-in', 'documentid', '../clay
 }
 
 writeFileSync(OUT_PAGE, html);
+mkdirSync(dirname(CACHE_FILE), { recursive: true });
+writeFileSync(CACHE_FILE, JSON.stringify(cache));
 for (const [id, src] of Object.entries(GAMES)) copyFileSync(src, join(OUT_BANNERS, `${id}.html`));
 console.log(`${OUT_PAGE} (${Math.round(html.length / 1024)} KB)`);
 console.log(`${images.size} images and the favicon set in ${OUT_UPLOADS}`);
