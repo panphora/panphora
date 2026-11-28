@@ -1,0 +1,1 @@
+A Dashboard window from the desktop app shows a sidebar of folders and their HTML files, a row of four template cards with the mouse pointer clicking Kanban, and an orange pill reading Syncing as @ana.

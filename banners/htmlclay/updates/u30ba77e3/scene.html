@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HTML Clay banner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f3; --card: #fffefb; --line: #e7e3d8; --ink: #1b1a17; --muted: #6f6b62;
+    --accent: #c2410c; --clay: #e8834d; --clay-deep: #c9622f; --chrome: #f1eee6;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 300px; overflow: hidden; }
+  body {
+    position: relative; color: var(--ink); font-family: "IBM Plex Sans", system-ui, sans-serif;
+    background:
+      radial-gradient(420px 260px at 18% 60%, #fdf1e6 0%, transparent 72%),
+      radial-gradient(1px 1px at 12px 12px, rgb(27 26 23 / 0.08) 1px, transparent 1.6px) 0 0 / 24px 24px,
+      var(--bg);
+  }
+  .window {
+    position: absolute; left: 64px; top: 24px; width: 1072px; height: 300px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px 12px 0 0;
+    box-shadow: 0 2px 0 rgb(27 26 23 / 0.03), 0 26px 44px -26px rgb(80 44 20 / 0.4);
+    overflow: hidden;
+  }
+  .bar { height: 46px; background: var(--chrome); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; padding: 0 16px; }
+  .bar i { width: 12px; height: 12px; border-radius: 50%; }
+  .bar i:nth-child(1) { background: #ec6a5e; } .bar i:nth-child(2) { background: #f4bf4f; } .bar i:nth-child(3) { background: #61c554; }
+  .url { margin-left: 14px; flex: 1; height: 28px; border-radius: 7px; background: var(--card); border: 1px solid var(--line); display: flex; align-items: center; padding: 0 12px; gap: 8px; font-size: 16px; color: var(--muted); }
+  .url b { color: var(--ink); font-weight: 500; }
+  .sync { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 14px 0 11px; border-radius: 15px; background: #fbe7da; color: var(--accent); font-size: 17px; font-weight: 600; }
+  .sync svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .dash { display: grid; grid-template-columns: 280px 1fr; height: 254px; }
+
+  .side { background: var(--bg); border-right: 1px solid var(--line); padding: 16px 14px; }
+  .side h2 { font-size: 17px; font-weight: 600; padding: 0 8px; margin-bottom: 8px; }
+  .row { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border-radius: 6px; font-size: 16px; white-space: nowrap; }
+  .row.sub { padding-left: 30px; color: var(--muted); }
+  .row.on { background: #fbe7da; color: var(--accent); font-weight: 600; }
+  .row .folder { width: 20px; height: 16px; flex: none; }
+  .row .doc { width: 13px; height: 16px; flex: none; }
+  .row .cloud { margin-left: auto; width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .main { padding: 20px 28px; }
+  .head { display: flex; align-items: baseline; justify-content: space-between; }
+  h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.4px; line-height: 1.1; }
+  .savein { font-size: 16px; color: var(--muted); }
+  .savein b { color: var(--ink); font-weight: 500; }
+  .cards { margin-top: 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .tpl { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  .tpl.pick { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent), 0 14px 22px -14px rgb(194 65 12 / 0.45); }
+  .pv { position: relative; height: 104px; background: var(--chrome); border-bottom: 1px solid var(--line); border-radius: 9px 9px 0 0; overflow: hidden; }
+  .page { position: absolute; left: 16px; right: 16px; top: 14px; bottom: -1px; background: var(--card); border: 1px solid var(--line); border-radius: 6px 6px 0 0; padding: 10px; }
+  .tpl .name { padding: 9px 12px 10px; font-size: 17px; font-weight: 600; }
+
+  .kan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; height: 100%; }
+  .kan div { background: #e9e3d6; border-radius: 4px; padding: 5px; }
+  .kan span { display: block; height: 13px; background: var(--card); border-radius: 3px; margin-bottom: 5px; }
+  .kan span.hot { background: var(--clay); }
+
+  .log p { display: flex; align-items: center; gap: 7px; height: 17px; }
+  .log p::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--clay); flex: none; }
+  .log p + p::before { background: #c9c3b6; }
+
+  .line { display: block; height: 7px; border-radius: 4px; background: #c9c3b6; margin-bottom: 7px; }
+  .line.ink { background: var(--ink); height: 9px; }
+  .land { text-align: center; padding-top: 14px; }
+  .land .line { margin-left: auto; margin-right: auto; }
+  .btn { display: block; width: 52px; height: 15px; border-radius: 8px; background: var(--accent); margin: 10px auto 0; }
+
+  .ring { position: absolute; border: 2.5px solid var(--accent); border-radius: 50%; opacity: 0.55; }
+  .r1 { width: 26px; height: 26px; left: 104px; top: 58px; }
+  .r2 { width: 44px; height: 44px; left: 95px; top: 49px; opacity: 0.28; }
+  svg.pointer { position: absolute; left: 116px; top: 70px; width: 24px; height: 24px; }
+</style>
+</head>
+<body>
+  <div class="window">
+    <div class="bar">
+      <i></i><i></i><i></i>
+      <div class="url"><b>htmlclay.localhost</b></div>
+      <span class="sync"><svg viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z"/><path d="M9.5 13.8l2 2 3.6-3.8"/></svg>Syncing as @ana</span>
+    </div>
+    <div class="dash">
+      <div class="side">
+        <h2>Folders</h2>
+        <div class="row"><svg class="folder" viewBox="0 0 20 16"><path d="M1.5 3a1.5 1.5 0 0 1 1.5-1.5h4.4l2 2.2H17A1.5 1.5 0 0 1 18.5 5.2v8.3a1.5 1.5 0 0 1-1.5 1.5H3a1.5 1.5 0 0 1-1.5-1.5z" fill="#e8834d" stroke="#c9622f" stroke-width="1.5" stroke-linejoin="round"/></svg>playground</div>
+        <div class="row sub on"><svg class="doc" viewBox="0 0 13 16"><path d="M2 .75h6.2l4 4V14a1.25 1.25 0 0 1-1.25 1.25H2A1.25 1.25 0 0 1 .75 14V2A1.25 1.25 0 0 1 2 .75z" fill="#e8834d" stroke="#c9622f" stroke-width="1.5" stroke-linejoin="round"/></svg>kanban.htmlclay</div>
+        <div class="row sub"><svg class="doc" viewBox="0 0 13 16"><path d="M2 .75h6.2l4 4V14a1.25 1.25 0 0 1-1.25 1.25H2A1.25 1.25 0 0 1 .75 14V2A1.25 1.25 0 0 1 2 .75z" fill="#e8834d" stroke="#c9622f" stroke-width="1.5" stroke-linejoin="round"/></svg>welcome.htmlclay</div>
+        <div class="row"><svg class="folder" viewBox="0 0 20 16"><path d="M1.5 3a1.5 1.5 0 0 1 1.5-1.5h4.4l2 2.2H17A1.5 1.5 0 0 1 18.5 5.2v8.3a1.5 1.5 0 0 1-1.5 1.5H3a1.5 1.5 0 0 1-1.5-1.5z" fill="#e8834d" stroke="#c9622f" stroke-width="1.5" stroke-linejoin="round"/></svg>recipes<svg class="cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z"/></svg></div>
+        <div class="row sub"><svg class="doc" viewBox="0 0 13 16"><path d="M2 .75h6.2l4 4V14a1.25 1.25 0 0 1-1.25 1.25H2A1.25 1.25 0 0 1 .75 14V2A1.25 1.25 0 0 1 2 .75z" fill="#e8834d" stroke="#c9622f" stroke-width="1.5" stroke-linejoin="round"/></svg>banana-bread.htmlclay</div>
+      </div>
+      <div class="main">
+        <div class="head">
+          <h1>Start from a template</h1>
+          <span class="savein">Save in: <b>playground</b></span>
+        </div>
+        <div class="cards">
+          <div class="tpl pick">
+            <div class="pv"><div class="page"><div class="kan">
+              <div><span></span><span class="hot"></span><span></span></div>
+              <div><span></span><span></span></div>
+              <div><span></span></div>
+            </div></div></div>
+            <div class="name">Kanban</div>
+            <span class="ring r2"></span><span class="ring r1"></span>
+            <svg class="pointer" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#1b1a17" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="tpl">
+            <div class="pv"><div class="page log">
+              <p><span class="line ink" style="width: 34%; margin: 0"></span></p>
+              <p><span class="line" style="width: 70%; margin: 0"></span></p>
+              <p><span class="line" style="width: 52%; margin: 0"></span></p>
+              <p><span class="line" style="width: 62%; margin: 0"></span></p>
+            </div></div>
+            <div class="name">DevLog</div>
+          </div>
+          <div class="tpl">
+            <div class="pv"><div class="page land">
+              <span class="line ink" style="width: 72%"></span>
+              <span class="line" style="width: 50%"></span>
+              <span class="btn"></span>
+            </div></div>
+            <div class="name">Landing</div>
+          </div>
+          <div class="tpl">
+            <div class="pv"><div class="page">
+              <span class="line ink" style="width: 56%; margin-bottom: 10px"></span>
+              <span class="line" style="width: 100%"></span>
+              <span class="line" style="width: 92%"></span>
+              <span class="line" style="width: 96%"></span>
+              <span class="line" style="width: 64%"></span>
+            </div></div>
+            <div class="name">Writer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

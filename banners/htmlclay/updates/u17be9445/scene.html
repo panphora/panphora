@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HTML Clay banner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f3; --card: #fffefb; --line: #e7e3d8; --ink: #1b1a17; --muted: #6f6b62;
+    --accent: #c2410c; --clay: #e8834d; --clay-deep: #c9622f; --chrome: #f1eee6;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 300px; overflow: hidden; }
+  body {
+    position: relative; color: var(--ink); font-family: "IBM Plex Sans", system-ui, sans-serif;
+    background:
+      radial-gradient(420px 260px at 18% 60%, #fdf1e6 0%, transparent 72%),
+      radial-gradient(1px 1px at 12px 12px, rgb(27 26 23 / 0.08) 1px, transparent 1.6px) 0 0 / 24px 24px,
+      var(--bg);
+  }
+  .menubar {
+    position: absolute; left: -1px; right: -1px; top: -1px; height: 60px;
+    background: var(--chrome); border-bottom: 1px solid var(--line);
+  }
+  .mark { position: absolute; left: 40px; top: 9px; width: 46px; transform: rotate(-7deg); filter: drop-shadow(0 3px 5px rgb(194 65 12 / 0.18)); }
+  .title {
+    position: absolute; left: 204px; top: 9px; height: 42px; padding: 0 18px; border-radius: 8px;
+    display: flex; align-items: center; font-size: 28px; font-weight: 600; background: #fbe7da; color: var(--accent);
+  }
+
+  .panel {
+    position: absolute; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px;
+    box-shadow: 0 2px 0 rgb(27 26 23 / 0.03), 0 26px 44px -26px rgb(80 44 20 / 0.4);
+  }
+  .files { left: 204px; top: 66px; width: 466px; }
+  .actions { left: 662px; top: 66px; width: 362px; box-shadow: 0 2px 0 rgb(27 26 23 / 0.03), 0 22px 40px -18px rgb(80 44 20 / 0.45); }
+  .row { height: 60px; display: flex; align-items: center; gap: 14px; padding: 0 14px; border-radius: 8px; font-size: 30px; font-weight: 500; white-space: nowrap; }
+  .row.open { background: #fbe7da; }
+  .row.hot { background: var(--accent); color: #fffaf4; }
+  .row .doc { width: 24px; height: 30px; flex: none; }
+  .row .go { margin-left: auto; width: 22px; height: 22px; fill: none; stroke: var(--muted); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .row.open .go { stroke: var(--accent); }
+  .row .ico { width: 30px; height: 30px; flex: none; fill: none; stroke: var(--clay-deep); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .row.hot .ico { stroke: #fffaf4; }
+  .pointer { position: absolute; left: 958px; top: 102px; width: 34px; height: 34px; }
+</style>
+</head>
+<body>
+  <div class="menubar">
+    <img class="mark" src="../../assets/mark.svg" alt="">
+    <div class="title">Programs</div>
+  </div>
+
+  <div class="panel files">
+    <div class="row open">
+      <svg class="doc" viewBox="0 0 98 124"><path d="M8 2h58l30 30v84a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6z" fill="#e8834d" stroke="#c9622f" stroke-width="6"/><path d="M66 2v24a6 6 0 0 0 6 6h24" fill="#f6b48c" stroke="#c9622f" stroke-width="6" stroke-linejoin="round"/></svg>
+      <span>trip-plan.htmlclay</span>
+      <svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+    </div>
+    <div class="row">
+      <svg class="doc" viewBox="0 0 98 124"><path d="M8 2h58l30 30v84a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6z" fill="#e8834d" stroke="#c9622f" stroke-width="6"/><path d="M66 2v24a6 6 0 0 0 6 6h24" fill="#f6b48c" stroke="#c9622f" stroke-width="6" stroke-linejoin="round"/></svg>
+      <span>garden-log.htmlclay</span>
+      <svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+    </div>
+    <div class="row">
+      <svg class="doc" viewBox="0 0 98 124"><path d="M8 2h58l30 30v84a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6z" fill="#e8834d" stroke="#c9622f" stroke-width="6"/><path d="M66 2v24a6 6 0 0 0 6 6h24" fill="#f6b48c" stroke="#c9622f" stroke-width="6" stroke-linejoin="round"/></svg>
+      <span>reading-list.htmlclay</span>
+      <svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+    </div>
+  </div>
+
+  <div class="panel actions">
+    <div class="row hot">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M3 7.5a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 11h18"/></svg>
+      <span>Show in Finder</span>
+    </div>
+    <div class="row">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M6 2.5h8l5 5v13a1.5 1.5 0 0 1-1.5 1.5h-11.5a1.5 1.5 0 0 1-1.5-1.5v-16.5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M10 3v2h2v2h-2v2h2v2h-2"/><rect x="9" y="13" width="4" height="4.5" rx="1"/></svg>
+      <span>Export as zip&hellip;</span>
+    </div>
+  </div>
+
+  <svg class="pointer" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#1b1a17" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+</body>
+</html>

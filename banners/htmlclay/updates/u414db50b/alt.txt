@@ -1,0 +1,1 @@
+An HTML Clay window holding a page called Lisbon trip, with a short checklist on the left and, on the right, a new tool block made with /ai from the request "Split costs between 4 friends", showing a total of €1,240, a people counter set to 4 and €310 each, with Discard and Keep buttons.
