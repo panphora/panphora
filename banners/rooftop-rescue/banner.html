@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rooftop Rescue banner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky-top: #3f7fd0; --sky-horizon: #f4cfa6; --fog: #e9cdb0; --sun: #fff1dc;
+    --brick: #b5533c; --slate: #6d7f96; --roof: #bdb8ad; --parapet: #9aa0aa;
+    --window-dark: #293347; --window-lit: #fadb8c; --wood: #b97d4b;
+    --rope: #efe6c8; --ink: #f6f3ea; --shade: rgb(13 15 26 / 0.8);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 300px; overflow: hidden; }
+  body {
+    position: relative; font-family: "Open Sans", system-ui, sans-serif;
+    background: linear-gradient(180deg, var(--sky-top) 0%, #8fa9d4 34%, var(--sky-horizon) 78%, var(--fog) 100%);
+  }
+  .city { position: absolute; inset: 0; width: 1200px; height: 300px; }
+  .duck { position: absolute; left: 790px; top: 34px; height: 170px; filter: drop-shadow(0 6px 6px rgb(40 30 30 / 0.25)); }
+  .kid { position: absolute; left: 500px; top: 158px; height: 140px; transform: rotate(6deg); transform-origin: 50% 60%; }
+  .rope { position: absolute; inset: 0; width: 1200px; height: 300px; }
+  .hud {
+    position: absolute; left: 38px; top: 26px; font-size: 36px; font-weight: 700; letter-spacing: -0.2px; color: var(--ink);
+    -webkit-text-stroke: 7px var(--shade); paint-order: stroke fill; white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <svg class="city" viewBox="0 0 1200 300" aria-hidden="true">
+    <defs>
+      <radialGradient id="glow" cx="0.5" cy="1" r="0.7">
+        <stop offset="0" stop-color="#fff1dc" stop-opacity="0.75"/>
+        <stop offset="1" stop-color="#fff1dc" stop-opacity="0"/>
+      </radialGradient>
+      <pattern id="far" width="70" height="54" patternUnits="userSpaceOnUse">
+        <g fill="#c9b6a6">
+          <rect x="3.5" y="4" width="7" height="9"/><rect x="17.5" y="4" width="7" height="9"/><rect x="31.5" y="4" width="7" height="9"/><rect x="59.5" y="4" width="7" height="9"/>
+          <rect x="3.5" y="22" width="7" height="9"/><rect x="31.5" y="22" width="7" height="9"/><rect x="45.5" y="22" width="7" height="9"/>
+          <rect x="3.5" y="40" width="7" height="9"/><rect x="17.5" y="40" width="7" height="9"/><rect x="45.5" y="40" width="7" height="9"/><rect x="59.5" y="40" width="7" height="9"/>
+        </g>
+        <g fill="#f8e6b8">
+          <rect x="45.5" y="4" width="7" height="9"/><rect x="17.5" y="22" width="7" height="9"/><rect x="59.5" y="22" width="7" height="9"/><rect x="31.5" y="40" width="7" height="9"/>
+        </g>
+      </pattern>
+      <pattern id="near-left" width="150" height="108" patternUnits="userSpaceOnUse" x="0" y="216">
+        <g fill="var(--window-dark)">
+          <rect x="7" y="8" width="16" height="20"/><rect x="67" y="8" width="16" height="20"/><rect x="97" y="8" width="16" height="20"/>
+          <rect x="37" y="44" width="16" height="20"/><rect x="67" y="44" width="16" height="20"/><rect x="127" y="44" width="16" height="20"/>
+          <rect x="7" y="80" width="16" height="20"/><rect x="37" y="80" width="16" height="20"/><rect x="97" y="80" width="16" height="20"/>
+        </g>
+        <g fill="var(--window-lit)">
+          <rect x="37" y="8" width="16" height="20"/><rect x="127" y="8" width="16" height="20"/>
+          <rect x="7" y="44" width="16" height="20"/><rect x="97" y="44" width="16" height="20"/>
+          <rect x="67" y="80" width="16" height="20"/><rect x="127" y="80" width="16" height="20"/>
+        </g>
+      </pattern>
+      <pattern id="near-right" width="150" height="108" patternUnits="userSpaceOnUse" x="0" y="202">
+        <g fill="var(--window-dark)">
+          <rect x="7" y="8" width="16" height="20"/><rect x="67" y="8" width="16" height="20"/><rect x="97" y="8" width="16" height="20"/>
+          <rect x="37" y="44" width="16" height="20"/><rect x="67" y="44" width="16" height="20"/><rect x="127" y="44" width="16" height="20"/>
+          <rect x="7" y="80" width="16" height="20"/><rect x="37" y="80" width="16" height="20"/><rect x="97" y="80" width="16" height="20"/>
+        </g>
+        <g fill="var(--window-lit)">
+          <rect x="37" y="8" width="16" height="20"/><rect x="127" y="8" width="16" height="20"/>
+          <rect x="7" y="44" width="16" height="20"/><rect x="97" y="44" width="16" height="20"/>
+          <rect x="67" y="80" width="16" height="20"/><rect x="127" y="80" width="16" height="20"/>
+        </g>
+      </pattern>
+    </defs>
+
+    <rect x="300" y="170" width="620" height="130" fill="url(#glow)"/>
+
+    <g>
+      <rect x="0" y="150" width="96" height="150" fill="#e2c9b4"/>
+      <rect x="150" y="118" width="80" height="182" fill="#d9c2b8"/>
+      <rect x="410" y="132" width="88" height="168" fill="#e0c7a8"/>
+      <rect x="560" y="104" width="70" height="196" fill="#d4c0bc"/>
+      <rect x="660" y="140" width="96" height="160" fill="#dcc0aa"/>
+      <rect x="930" y="92" width="96" height="208" fill="#d5c4bd"/>
+      <rect x="1080" y="128" width="120" height="172" fill="#e0c9b0"/>
+      <rect x="0" y="150" width="96" height="150" fill="url(#far)" opacity="0.55"/>
+      <rect x="150" y="118" width="80" height="182" fill="url(#far)" opacity="0.55"/>
+      <rect x="410" y="132" width="88" height="168" fill="url(#far)" opacity="0.55"/>
+      <rect x="560" y="104" width="70" height="196" fill="url(#far)" opacity="0.55"/>
+      <rect x="660" y="140" width="96" height="160" fill="url(#far)" opacity="0.55"/>
+      <rect x="930" y="92" width="96" height="208" fill="url(#far)" opacity="0.55"/>
+      <rect x="1080" y="128" width="120" height="172" fill="url(#far)" opacity="0.55"/>
+    </g>
+    <g>
+      <rect x="70" y="182" width="110" height="118" fill="#d9b98d"/>
+      <rect x="236" y="166" width="96" height="134" fill="#b19b9d"/>
+      <rect x="462" y="196" width="120" height="104" fill="#a4ae9d"/>
+      <rect x="640" y="178" width="104" height="122" fill="#c89a7d"/>
+      <rect x="1000" y="160" width="110" height="140" fill="#aba6a3"/>
+      <rect x="70" y="182" width="110" height="118" fill="url(#far)" opacity="0.8"/>
+      <rect x="236" y="166" width="96" height="134" fill="url(#far)" opacity="0.8"/>
+      <rect x="462" y="196" width="120" height="104" fill="url(#far)" opacity="0.8"/>
+      <rect x="640" y="178" width="104" height="122" fill="url(#far)" opacity="0.8"/>
+      <rect x="1000" y="160" width="110" height="140" fill="url(#far)" opacity="0.8"/>
+    </g>
+
+    <g>
+      <rect x="-10" y="218" width="390" height="90" fill="var(--brick)"/>
+      <rect x="-10" y="218" width="390" height="90" fill="url(#near-left)"/>
+      <rect x="-10" y="206" width="392" height="14" fill="var(--parapet)"/>
+      <rect x="-10" y="204" width="392" height="5" fill="var(--roof)"/>
+      <rect x="-10" y="220" width="390" height="5" fill="rgb(20 16 20 / 0.18)"/>
+      <rect x="236" y="168" width="40" height="38" fill="var(--wood)"/>
+      <rect x="236" y="168" width="40" height="38" fill="none" stroke="#8b5a36" stroke-width="3"/>
+      <path d="M238 170l36 34M274 170l-36 34" stroke="#8b5a36" stroke-width="2.5"/>
+    </g>
+    <g>
+      <rect x="760" y="204" width="450" height="100" fill="var(--slate)"/>
+      <rect x="760" y="204" width="450" height="100" fill="url(#near-right)"/>
+      <rect x="758" y="192" width="452" height="14" fill="var(--parapet)"/>
+      <rect x="758" y="190" width="452" height="5" fill="var(--roof)"/>
+      <rect x="760" y="206" width="450" height="5" fill="rgb(20 16 20 / 0.18)"/>
+    </g>
+  </svg>
+
+  <img class="kid" src="assets/kid-fall.png" alt="">
+
+  <svg class="rope" viewBox="0 0 1200 300" aria-hidden="true">
+    <path d="M803 138Q690 210 578 242" fill="none" stroke="rgb(60 40 30 / 0.45)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M803 138Q690 210 578 242" fill="none" stroke="var(--rope)" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="573" cy="243" rx="21" ry="5" fill="none" stroke="rgb(60 40 30 / 0.45)" stroke-width="6" transform="rotate(6 573 243)"/>
+    <ellipse cx="573" cy="243" rx="21" ry="5" fill="none" stroke="var(--rope)" stroke-width="3.5" transform="rotate(6 573 243)"/>
+  </svg>
+
+  <img class="duck" src="assets/duck.png" alt="">
+
+  <div class="hud">Player 2 fell off!</div>
+</body>
+</html>
